@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Bell, ChevronRight, Factory, LogOut, Search, User } from 'lucide-react'
+import { ThemeToggle } from '@/components/theme-toggle'
 import {
   Sidebar,
   SidebarContent,
@@ -27,7 +28,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import {
   LayoutDashboard,
   Users,
@@ -64,6 +65,11 @@ export default function DashboardLayout({
   children: React.ReactNode
 }) {
   const pathname = usePathname()
+  const router = useRouter()
+
+  const handleLogout = () => {
+    router.push('/')
+  }
 
   return (
     <SidebarProvider>
@@ -135,7 +141,7 @@ export default function DashboardLayout({
                       Profile
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>
+                    <DropdownMenuItem onClick={handleLogout}>
                       <LogOut className="mr-2 size-4" />
                       Log out
                     </DropdownMenuItem>
@@ -162,6 +168,9 @@ export default function DashboardLayout({
               </div>
 
               <div className="ml-auto flex items-center gap-2">
+                {/* Theme Toggle */}
+                <ThemeToggle />
+
                 {/* Notifications */}
                 <Button variant="ghost" size="icon" className="relative">
                   <Bell className="size-5" />
