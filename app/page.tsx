@@ -15,25 +15,32 @@ export default function LandingPage() {
 
       {/* Floating Particles */}
       <div className="absolute inset-0 overflow-hidden">
-        {Array.from({ length: 20 }).map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute h-1 w-1 rounded-full bg-primary/30"
-            initial={{
-              x: Math.random() * window.innerWidth,
-              y: Math.random() * window.innerHeight,
-            }}
-            animate={{
-              x: Math.random() * window.innerWidth,
-              y: Math.random() * window.innerHeight,
-            }}
-            transition={{
-              duration: Math.random() * 10 + 20,
-              repeat: Infinity,
-              repeatType: 'reverse',
-            }}
-          />
-        ))}
+        {Array.from({ length: 20 }).map((_, i) => {
+          const startX = Math.random() * 100
+          const startY = Math.random() * 100
+          const endX = Math.random() * 100
+          const endY = Math.random() * 100
+          
+          return (
+            <motion.div
+              key={i}
+              className="absolute h-1 w-1 rounded-full bg-primary/30"
+              style={{
+                left: `${startX}%`,
+                top: `${startY}%`,
+              }}
+              animate={{
+                x: [`0%`, `${endX - startX}%`, `0%`],
+                y: [`0%`, `${endY - startY}%`, `0%`],
+              }}
+              transition={{
+                duration: Math.random() * 10 + 20,
+                repeat: Infinity,
+                repeatType: 'reverse',
+              }}
+            />
+          )
+        })}
       </div>
 
       {/* Content */}
