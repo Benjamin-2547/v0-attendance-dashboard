@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { Calendar, Search, LayoutGrid, Timeline, Download } from 'lucide-react'
+import { Calendar, Search, LayoutGrid, ChartGantt, Download } from 'lucide-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {
   Table,
@@ -161,7 +161,7 @@ export default function IndividualAttendancePage() {
         <Tabs value={viewMode} onValueChange={(v) => setViewMode(v as any)}>
           <TabsList>
             <TabsTrigger value="timeline" className="gap-2">
-              <Timeline className="size-4" />
+              <ChartGantt className="size-4" />
               Timeline View
             </TabsTrigger>
             <TabsTrigger value="grid" className="gap-2">
