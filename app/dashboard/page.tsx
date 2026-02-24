@@ -27,10 +27,10 @@ const attendanceData = [
 const presentPct = Math.round((onTime / totalEmployees) * 100)
 
 const shiftData = [
-  { shift: 'Day Shift', time: '07:30-16:30', count: 156, status: 'active' },
-  { shift: 'Shift 1', time: '08:00-16:00', count: 142, status: 'active' },
-  { shift: 'Shift 2', time: '16:00-24:00', count: 89, status: 'active' },
-  { shift: 'Shift 3', time: '00:00-08:00', count: 45, status: 'complete' },
+  { shift: 'Day Shift',  time: '07:30-16:30', count: 156, status: 'active',   iconBg: 'bg-blue-500/15',   iconColor: 'text-blue-500' },
+  { shift: 'Shift 1',   time: '08:00-16:00', count: 142, status: 'active',   iconBg: 'bg-emerald-500/15',iconColor: 'text-emerald-500' },
+  { shift: 'Shift 2',   time: '16:00-24:00', count: 89,  status: 'active',   iconBg: 'bg-orange-500/15', iconColor: 'text-orange-500' },
+  { shift: 'Shift 3',   time: '00:00-08:00', count: 45,  status: 'complete', iconBg: 'bg-violet-500/15', iconColor: 'text-violet-500' },
 ]
 
 const chartConfig = {
@@ -65,32 +65,38 @@ export default function DailyDashboard() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Employees</CardTitle>
-            <Users className="size-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium text-muted-foreground">Total Employees</CardTitle>
+            <div className="flex size-9 items-center justify-center rounded-lg bg-blue-500/15">
+              <Users className="size-5 text-blue-500" />
+            </div>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">478</div>
             <p className="text-xs text-muted-foreground">
-              <span className="text-chart-1">+2.5%</span> from yesterday
+              <span className="text-emerald-500">+2.5%</span> from yesterday
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Present Today</CardTitle>
-            <UserCheck className="size-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium text-muted-foreground">Present Today</CardTitle>
+            <div className="flex size-9 items-center justify-center rounded-lg bg-emerald-500/15">
+              <UserCheck className="size-5 text-emerald-500" />
+            </div>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-chart-1">432</div>
+            <div className="text-2xl font-bold text-emerald-500">432</div>
             <p className="text-xs text-muted-foreground">90.4% attendance rate</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Onsite</CardTitle>
-            <MapPin className="size-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium text-muted-foreground">Onsite</CardTitle>
+            <div className="flex size-9 items-center justify-center rounded-lg bg-violet-500/15">
+              <MapPin className="size-5 text-violet-500" />
+            </div>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">398</div>
@@ -100,8 +106,10 @@ export default function DailyDashboard() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Offsite</CardTitle>
-            <MapPin className="size-4 text-chart-2" />
+            <CardTitle className="text-sm font-medium text-muted-foreground">Offsite</CardTitle>
+            <div className="flex size-9 items-center justify-center rounded-lg bg-cyan-500/15">
+              <MapPin className="size-5 text-cyan-500" />
+            </div>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">34</div>
@@ -124,8 +132,8 @@ export default function DailyDashboard() {
                 className="flex items-center justify-between rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent/50"
               >
                 <div className="flex items-center gap-4">
-                  <div className="flex size-12 items-center justify-center rounded-full bg-primary/10">
-                    <Clock className="size-6 text-primary" />
+                  <div className={`flex size-12 items-center justify-center rounded-xl ${shift.iconBg}`}>
+                    <Clock className={`size-6 ${shift.iconColor}`} />
                   </div>
                   <div>
                     <div className="font-semibold">{shift.shift}</div>
@@ -206,33 +214,39 @@ export default function DailyDashboard() {
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Late</CardTitle>
-            <Clock className="size-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium text-muted-foreground">มาสาย</CardTitle>
+            <div className="flex size-9 items-center justify-center rounded-lg bg-amber-500/15">
+              <Clock className="size-5 text-amber-500" />
+            </div>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-chart-3">23</div>
+            <div className="text-3xl font-bold text-amber-500">23</div>
             <p className="mt-1 text-sm text-muted-foreground">Late arrivals today</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Absence</CardTitle>
-            <Calendar className="size-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium text-muted-foreground">ลา</CardTitle>
+            <div className="flex size-9 items-center justify-center rounded-lg bg-rose-500/15">
+              <Calendar className="size-5 text-rose-500" />
+            </div>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-chart-2">15</div>
-            <p className="mt-1 text-sm text-muted-foreground">3 Emergency leave</p>
+            <div className="text-3xl font-bold text-rose-500">15</div>
+            <p className="mt-1 text-sm text-muted-foreground">3 ลาฉุกเฉิน</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">day off</CardTitle>
-            <TrendingUp className="size-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium text-muted-foreground">วันหยุด</CardTitle>
+            <div className="flex size-9 items-center justify-center rounded-lg bg-sky-500/15">
+              <TrendingUp className="size-5 text-sky-500" />
+            </div>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-chart-1">8</div>
+            <div className="text-3xl font-bold text-sky-500">8</div>
             <p className="mt-1 text-sm text-muted-foreground">Public & comp off</p>
           </CardContent>
         </Card>
