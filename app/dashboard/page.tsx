@@ -19,8 +19,8 @@ const late = 23
 const absentLeave = 15 + 8
 
 const attendanceData = [
-  { name: 'On Time',       value: onTime,       color: '#3b82f6' },
-  { name: 'Late (>15m)',   value: late,          color: '#eab308' },
+  { name: 'On Time', value: onTime, color: '#3b82f6' },
+  { name: 'Late (>15m)', value: late, color: '#eab308' },
   { name: 'Absent / Leave', value: absentLeave, color: '#ef4444' },
 ]
 
@@ -222,7 +222,7 @@ export default function DailyDashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-bold text-chart-2">15</div>
-            <p className="mt-1 text-sm text-muted-foreground">3 ลาฉุกเฉิน</p>
+            <p className="mt-1 text-sm text-muted-foreground">3 Emergency leave</p>
           </CardContent>
         </Card>
 
