@@ -89,23 +89,23 @@ export default function DailyDashboard() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">On Leave</CardTitle>
-            <Calendar className="size-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium">Onsite</CardTitle>
+            <MapPin className="size-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-chart-2">15</div>
-            <p className="text-xs text-muted-foreground">3 emergency leaves</p>
+            <div className="text-2xl font-bold">398</div>
+            <p className="text-xs text-muted-foreground">92% of present employees</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Alerts</CardTitle>
-            <AlertCircle className="size-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium">Offsite</CardTitle>
+            <MapPin className="size-4 text-chart-2" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-chart-5">31</div>
-            <p className="text-xs text-muted-foreground">23 late, 8 absent</p>
+            <div className="text-2xl font-bold">34</div>
+            <p className="text-xs text-muted-foreground">8% of present employees</p>
           </CardContent>
         </Card>
       </div>
@@ -187,39 +187,27 @@ export default function DailyDashboard() {
         </Card>
       </div>
 
-      {/* Location Breakdown */}
+      {/* Leave & Alerts */}
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <div>
-              <CardTitle>Onsite</CardTitle>
-              <CardDescription>Working on premises</CardDescription>
-            </div>
-            <MapPin className="size-5 text-primary" />
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">On Leave</CardTitle>
+            <Calendar className="size-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold">398</div>
-            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted">
-              <div className="h-full w-[92%] bg-primary" />
-            </div>
-            <p className="mt-2 text-sm text-muted-foreground">92% of present employees</p>
+            <div className="text-3xl font-bold text-chart-2">15</div>
+            <p className="mt-1 text-sm text-muted-foreground">3 emergency leaves</p>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <div>
-              <CardTitle>Offsite</CardTitle>
-              <CardDescription>Field work & remote</CardDescription>
-            </div>
-            <MapPin className="size-5 text-chart-2" />
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Alerts</CardTitle>
+            <AlertCircle className="size-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold">34</div>
-            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted">
-              <div className="h-full w-[8%] bg-chart-2" />
-            </div>
-            <p className="mt-2 text-sm text-muted-foreground">8% of present employees</p>
+            <div className="text-3xl font-bold text-chart-5">31</div>
+            <p className="mt-1 text-sm text-muted-foreground">23 late, 8 absent</p>
           </CardContent>
         </Card>
       </div>
