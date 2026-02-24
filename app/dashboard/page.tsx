@@ -1,7 +1,6 @@
 'use client'
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
 import {
   Users,
   Clock,
@@ -26,11 +25,13 @@ const attendanceData = [
 
 const presentPct = Math.round((onTime / totalEmployees) * 100)
 
+const totalShift = 156 + 142 + 89 + 45
+
 const shiftData = [
-  { shift: 'Day Shift',  time: '07:30-16:30', count: 156, status: 'active',   iconBg: 'bg-blue-500/15',   iconColor: 'text-blue-500' },
-  { shift: 'Shift 1',   time: '08:00-16:00', count: 142, status: 'active',   iconBg: 'bg-emerald-500/15',iconColor: 'text-emerald-500' },
-  { shift: 'Shift 2',   time: '16:00-24:00', count: 89,  status: 'active',   iconBg: 'bg-orange-500/15', iconColor: 'text-orange-500' },
-  { shift: 'Shift 3',   time: '00:00-08:00', count: 45,  status: 'complete', iconBg: 'bg-violet-500/15', iconColor: 'text-violet-500' },
+  { shift: 'Day Shift', time: '07:30-16:30', count: 156, iconBg: 'bg-blue-500/15',    iconColor: 'text-blue-500',    barColor: 'bg-blue-500' },
+  { shift: 'Shift 1',  time: '08:00-16:00', count: 142, iconBg: 'bg-emerald-500/15', iconColor: 'text-emerald-500', barColor: 'bg-emerald-500' },
+  { shift: 'Shift 2',  time: '16:00-24:00', count: 89,  iconBg: 'bg-orange-500/15',  iconColor: 'text-orange-500',  barColor: 'bg-orange-500' },
+  { shift: 'Shift 3',  time: '00:00-08:00', count: 45,  iconBg: 'bg-violet-500/15',  iconColor: 'text-violet-500',  barColor: 'bg-violet-500' },
 ]
 
 const chartConfig = {
@@ -146,10 +147,18 @@ export default function DailyDashboard() {
                     <div className="text-sm text-muted-foreground">{shift.time}</div>
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <Badge variant={shift.status === 'active' ? 'default' : 'secondary'}>
-                    {shift.status}
-                  </Badge>
+                <div className="flex items-center gap-6">
+                  <div className="w-32">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+                      <div
+                        className={`h-full rounded-full ${shift.barColor}`}
+                        style={{ width: `${Math.round((shift.count / totalShift) * 100)}%` }}
+                      />
+                    </div>
+                    <p className="mt-1 text-right text-xs text-muted-foreground">
+                      {Math.round((shift.count / totalShift) * 100)}%
+                    </p>
+                  </div>
                   <div className="text-right">
                     <div className="text-2xl font-bold">{shift.count}</div>
                     <div className="text-xs text-muted-foreground">employees</div>
@@ -220,40 +229,49 @@ export default function DailyDashboard() {
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">มาสาย</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">Late Arrivals</CardTitle>
             <div className="flex size-9 items-center justify-center rounded-lg bg-amber-500/15">
               <Clock className="size-5 text-amber-500" />
             </div>
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-bold text-amber-500">23</div>
-            <p className="mt-1 text-sm text-muted-foreground">Late arrivals today</p>
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-muted">
+              <div className="h-full rounded-full bg-amber-500" style={{ width: `${Math.round((23 / 478) * 100)}%` }} />
+            </div>
+            <p className="mt-1.5 text-xs text-muted-foreground">{Math.round((23 / 478) * 100)}% of total employees</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">ลา</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">On Leave</CardTitle>
             <div className="flex size-9 items-center justify-center rounded-lg bg-rose-500/15">
               <Calendar className="size-5 text-rose-500" />
             </div>
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-bold text-rose-500">15</div>
-            <p className="mt-1 text-sm text-muted-foreground">3 ลาฉุกเฉิน</p>
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-muted">
+              <div className="h-full rounded-full bg-rose-500" style={{ width: `${Math.round((15 / 478) * 100)}%` }} />
+            </div>
+            <p className="mt-1.5 text-xs text-muted-foreground">3 emergency leaves</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">วันหยุด</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">Day Off</CardTitle>
             <div className="flex size-9 items-center justify-center rounded-lg bg-sky-500/15">
               <TrendingUp className="size-5 text-sky-500" />
             </div>
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-bold text-sky-500">8</div>
-            <p className="mt-1 text-sm text-muted-foreground">Public & comp off</p>
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-muted">
+              <div className="h-full rounded-full bg-sky-500" style={{ width: `${Math.round((8 / 478) * 100)}%` }} />
+            </div>
+            <p className="mt-1.5 text-xs text-muted-foreground">Public & comp off</p>
           </CardContent>
         </Card>
       </div>
