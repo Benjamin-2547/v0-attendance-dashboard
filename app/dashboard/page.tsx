@@ -13,12 +13,18 @@ import {
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
 import { PieChart, Pie, Cell } from 'recharts'
 
+const totalEmployees = 478
+const onTime = 432
+const late = 23
+const absentLeave = 15 + 8
+
 const attendanceData = [
-  { name: 'Present', value: 432, color: 'hsl(var(--chart-1))' },
-  { name: 'Late', value: 23, color: 'hsl(var(--chart-3))' },
-  { name: 'Leave', value: 15, color: 'hsl(var(--chart-2))' },
-  { name: 'Absent', value: 8, color: 'hsl(var(--chart-5))' },
+  { name: 'On Time',       value: onTime,       color: '#3b82f6' },
+  { name: 'Late (>15m)',   value: late,          color: '#eab308' },
+  { name: 'Absent / Leave', value: absentLeave, color: '#ef4444' },
 ]
+
+const presentPct = Math.round((onTime / totalEmployees) * 100)
 
 const shiftData = [
   { shift: 'Day Shift', time: '07:30-16:30', count: 156, status: 'active' },
@@ -28,21 +34,17 @@ const shiftData = [
 ]
 
 const chartConfig = {
-  present: {
-    label: 'Present',
-    color: 'hsl(var(--chart-1))',
+  onTime: {
+    label: 'On Time',
+    color: '#3b82f6',
   },
   late: {
-    label: 'Late',
-    color: 'hsl(var(--chart-3))',
+    label: 'Late (>15m)',
+    color: '#eab308',
   },
-  leave: {
-    label: 'Leave',
-    color: 'hsl(var(--chart-2))',
-  },
-  absent: {
-    label: 'Absent',
-    color: 'hsl(var(--chart-5))',
+  absentLeave: {
+    label: 'Absent / Leave',
+    color: '#ef4444',
   },
 }
 
@@ -151,33 +153,48 @@ export default function DailyDashboard() {
             <CardDescription>Today's attendance breakdown</CardDescription>
           </CardHeader>
           <CardContent>
-            <ChartContainer config={chartConfig} className="h-[300px] w-full">
-              <PieChart>
-                <Pie
-                  data={attendanceData}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={60}
-                  outerRadius={100}
-                  paddingAngle={2}
-                  dataKey="value"
-                >
-                  {attendanceData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
-                  ))}
-                </Pie>
-                <ChartTooltip content={<ChartTooltipContent />} />
-              </PieChart>
-            </ChartContainer>
-            <div className="mt-4 grid grid-cols-2 gap-2">
+            {/* Donut chart with center label */}
+            <div className="relative">
+              <ChartContainer config={chartConfig} className="h-[260px] w-full">
+                <PieChart>
+                  <Pie
+                    data={attendanceData}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={72}
+                    outerRadius={110}
+                    paddingAngle={3}
+                    startAngle={90}
+                    endAngle={-270}
+                    dataKey="value"
+                    strokeWidth={0}
+                  >
+                    {attendanceData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <ChartTooltip content={<ChartTooltipContent nameKey="name" />} />
+                </PieChart>
+              </ChartContainer>
+              {/* Center label absolutely positioned */}
+              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-3xl font-bold">{presentPct}%</span>
+                <span className="text-sm text-muted-foreground">Present</span>
+              </div>
+            </div>
+
+            {/* Legend */}
+            <div className="mt-4 space-y-2">
               {attendanceData.map((item, idx) => (
-                <div key={idx} className="flex items-center gap-2">
-                  <div
-                    className="size-3 rounded-full"
-                    style={{ backgroundColor: item.color }}
-                  />
-                  <span className="text-sm text-muted-foreground">{item.name}:</span>
-                  <span className="text-sm font-semibold">{item.value}</span>
+                <div key={idx} className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div
+                      className="size-3 rounded-full"
+                      style={{ backgroundColor: item.color }}
+                    />
+                    <span className="text-sm text-muted-foreground">{item.name}</span>
+                  </div>
+                  <span className="text-sm font-semibold tabular-nums">{item.value.toLocaleString()}</span>
                 </div>
               ))}
             </div>
