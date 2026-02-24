@@ -72,9 +72,6 @@ export default function DailyDashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">478</div>
-            <p className="text-xs text-muted-foreground">
-              <span className="text-emerald-500">+2.5%</span> from yesterday
-            </p>
           </CardContent>
         </Card>
 
@@ -87,7 +84,10 @@ export default function DailyDashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-emerald-500">432</div>
-            <p className="text-xs text-muted-foreground">90.4% attendance rate</p>
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-muted">
+              <div className="h-full rounded-full bg-emerald-500" style={{ width: '90.4%' }} />
+            </div>
+            <p className="mt-1.5 text-xs text-muted-foreground">90.4% attendance rate</p>
           </CardContent>
         </Card>
 
@@ -100,7 +100,10 @@ export default function DailyDashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">398</div>
-            <p className="text-xs text-muted-foreground">92% of present employees</p>
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-muted">
+              <div className="h-full rounded-full bg-violet-500" style={{ width: '92%' }} />
+            </div>
+            <p className="mt-1.5 text-xs text-muted-foreground">92% of present employees</p>
           </CardContent>
         </Card>
 
@@ -113,7 +116,10 @@ export default function DailyDashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">34</div>
-            <p className="text-xs text-muted-foreground">8% of present employees</p>
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-muted">
+              <div className="h-full rounded-full bg-cyan-500" style={{ width: '8%' }} />
+            </div>
+            <p className="mt-1.5 text-xs text-muted-foreground">8% of present employees</p>
           </CardContent>
         </Card>
       </div>
