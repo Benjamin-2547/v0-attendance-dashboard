@@ -6,11 +6,9 @@ import {
   Users,
   Clock,
   MapPin,
-  AlertCircle,
   Calendar,
   TrendingUp,
   UserCheck,
-  UserX,
 } from 'lucide-react'
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
 import { PieChart, Pie, Cell } from 'recharts'
@@ -188,26 +186,37 @@ export default function DailyDashboard() {
       </div>
 
       {/* Leave & Alerts */}
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">On Leave</CardTitle>
-            <Calendar className="size-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium">มาสาย</CardTitle>
+            <Clock className="size-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-chart-2">15</div>
-            <p className="mt-1 text-sm text-muted-foreground">3 emergency leaves</p>
+            <div className="text-3xl font-bold text-chart-3">23</div>
+            <p className="mt-1 text-sm text-muted-foreground">Late arrivals today</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Alerts</CardTitle>
-            <AlertCircle className="size-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium">ลา</CardTitle>
+            <Calendar className="size-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-chart-5">31</div>
-            <p className="mt-1 text-sm text-muted-foreground">23 late, 8 absent</p>
+            <div className="text-3xl font-bold text-chart-2">15</div>
+            <p className="mt-1 text-sm text-muted-foreground">3 ลาฉุกเฉิน</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">วันหยุด</CardTitle>
+            <TrendingUp className="size-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold text-chart-1">8</div>
+            <p className="mt-1 text-sm text-muted-foreground">Public & comp off</p>
           </CardContent>
         </Card>
       </div>
